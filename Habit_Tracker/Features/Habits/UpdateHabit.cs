@@ -41,6 +41,7 @@ public static class UpdateHabit
             return Results.ValidationProblem(errors);
 
         var habit = await dbContext.Habits
+            .IgnoreQueryFilters()
             .FirstOrDefaultAsync(h => h.Id == id, cancellationToken);
 
         if (habit is null)
@@ -49,6 +50,14 @@ public static class UpdateHabit
                 title: "Habit not found",
                 detail: $"Habit with ID {id} was not found.",
                 statusCode: StatusCodes.Status404NotFound);
+        }
+
+        if (!habit.IsActive)
+        {
+            return Results.Problem(
+                title: "Habit is inactive",
+                detail: $"Habit with ID {id} is disabled and cannot be edited. Restore it first.",
+                statusCode: StatusCodes.Status409Conflict);
         }
 
         habit.Name = request.Name.Trim();

@@ -13,8 +13,12 @@ Content-Type: application/json
   "dailyGoal": 8
 }
 
-### Get All Habits
+### Get All Active Habits
 GET {{Habit_Tracker_HostAddress}}/api/habits
+Accept: application/json
+
+### Get All Habits (Active and Inactive)
+GET {{Habit_Tracker_HostAddress}}/api/habits/all
 Accept: application/json
 
 ### Get Habit By ID
@@ -62,3 +66,6 @@ DELETE {{Habit_Tracker_HostAddress}}/api/habit-logs/1
 
 ### Soft-Delete Habit (sets IsActive = false)
 DELETE {{Habit_Tracker_HostAddress}}/api/habits/1
+
+### Restore Soft-Deleted Habit (sets IsActive = true)
+POST {{Habit_Tracker_HostAddress}}/api/habits/1/restore
