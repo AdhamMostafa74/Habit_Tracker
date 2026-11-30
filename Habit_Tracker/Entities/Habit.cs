@@ -1,0 +1,12 @@
+namespace Habit_Tracker.Entities;
+
+public class Habit
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public int DailyGoal { get; set; }
+    public bool IsActive { get; set; } = true;
+
+    public ICollection<HabitLog> Logs { get; set; } = [];
+}
+
