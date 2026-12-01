@@ -19,6 +19,12 @@ public static class GetHabitLogById
         int HabitId,
         [property: Description("Display name of the associated habit.")]
         string HabitName,
+        [property: Description("Numeric progress completed toward the daily goal.")]
+        int CompletedValue,
+        [property: Description("Target daily goal count of the associated habit.")]
+        int DailyGoal,
+        [property: Description("Optional unit of measurement of the associated habit.")]
+        string? Unit,
         [property: Description("Completion status of the log.")]
         HabitLogStatus Status,
         [property: Description("Calendar date of the log (YYYY-MM-DD).")]
@@ -43,7 +49,15 @@ public static class GetHabitLogById
             var log = await dbContext.HabitLogs
                 .AsNoTracking()
                 .Where(l => l.Id == query.Id)
-                .Select(l => new Response(l.Id, l.HabitId, l.Habit.Name, l.Status, l.Date))
+                .Select(l => new Response(
+                    l.Id,
+                    l.HabitId,
+                    l.Habit.Name,
+                    l.CompletedValue,
+                    l.Habit.DailyGoal,
+                    l.Habit.Unit,
+                    l.Status,
+                    l.Date))
                 .FirstOrDefaultAsync(cancellationToken);
 
             if (log is null)

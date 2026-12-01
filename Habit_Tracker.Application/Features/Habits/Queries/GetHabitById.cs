@@ -17,6 +17,8 @@ public static class GetHabitById
         int Id,
         [property: Description("Calendar date of the log (YYYY-MM-DD).")]
         DateOnly Date,
+        [property: Description("Numeric progress completed toward the daily goal.")]
+        int CompletedValue,
         [property: Description("Completion status of the log.")]
         HabitLogStatus Status);
 
@@ -27,6 +29,8 @@ public static class GetHabitById
         string Name,
         [property: Description("Target daily goal count.")]
         int DailyGoal,
+        [property: Description("Optional unit of measurement.")]
+        string? Unit,
         [property: Description("Logs recorded for this habit ordered by date descending.")]
         IReadOnlyList<LogSummary> Logs);
 
@@ -53,9 +57,10 @@ public static class GetHabitById
                     h.Id,
                     h.Name,
                     h.DailyGoal,
+                    h.Unit,
                     h.Logs
                         .OrderByDescending(l => l.Date)
-                        .Select(l => new LogSummary(l.Id, l.Date, l.Status))
+                        .Select(l => new LogSummary(l.Id, l.Date, l.CompletedValue, l.Status))
                         .ToList()))
                 .FirstOrDefaultAsync(cancellationToken);
 

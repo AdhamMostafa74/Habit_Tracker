@@ -14,16 +14,20 @@ public static class CreateHabitLog
     public sealed record Command(
         [property: Description("ID of the habit this log belongs to.")]
         int HabitId,
-        [property: Description("Status of the habit for the given date (Pending, Completed, Skipped, Missed).")]
-        HabitLogStatus Status,
+        [property: Description("Numeric progress completed toward the daily goal (0 or greater).")]
+        int CompletedValue,
         [property: Description("Calendar date for this log in YYYY-MM-DD format.")]
-        DateOnly Date) : ICommand<Result<Response>>;
+        DateOnly Date,
+        [property: Description("Optional status override (Skipped or Missed). Otherwise auto-derived from CompletedValue vs DailyGoal.")]
+        HabitLogStatus? Status = null) : ICommand<Result<Response>>;
 
     public sealed record Response(
         [property: Description("Unique identifier of the created habit log.")]
         int Id,
         [property: Description("ID of the associated habit.")]
         int HabitId,
+        [property: Description("Numeric progress completed toward the daily goal.")]
+        int CompletedValue,
         [property: Description("Completion status of the log.")]
         HabitLogStatus Status,
         [property: Description("Calendar date of the log (YYYY-MM-DD).")]
@@ -36,8 +40,13 @@ public static class CreateHabitLog
             RuleFor(x => x.HabitId)
                 .GreaterThan(0).WithMessage("HabitId must be greater than 0.");
 
+            RuleFor(x => x.CompletedValue)
+                .GreaterThanOrEqualTo(0).WithMessage("CompletedValue must be 0 or greater.");
+
             RuleFor(x => x.Status)
-                .IsInEnum().WithMessage("Status must be a valid HabitLogStatus value.");
+                .IsInEnum()
+                .When(x => x.Status.HasValue)
+                .WithMessage("Status must be a valid HabitLogStatus value.");
 
             RuleFor(x => x.Date)
                 .NotEmpty().WithMessage("A valid Date is required.");
@@ -51,11 +60,13 @@ public static class CreateHabitLog
             Command command,
             CancellationToken cancellationToken)
         {
-            var habitExists = await dbContext.Habits
+            var habit = await dbContext.Habits
                 .AsNoTracking()
-                .AnyAsync(h => h.Id == command.HabitId, cancellationToken);
+                .Where(h => h.Id == command.HabitId)
+                .Select(h => new { h.Id, h.DailyGoal })
+                .FirstOrDefaultAsync(cancellationToken);
 
-            if (!habitExists)
+            if (habit is null)
             {
                 return Error.NotFound(
                     "Habit not found",
@@ -76,14 +87,15 @@ public static class CreateHabitLog
             var log = new HabitLog
             {
                 HabitId = command.HabitId,
-                Status = command.Status,
                 Date = command.Date
             };
+
+            log.ApplyProgress(command.CompletedValue, habit.DailyGoal, command.Status);
 
             dbContext.HabitLogs.Add(log);
             await dbContext.SaveChangesAsync(cancellationToken);
 
-            return new Response(log.Id, log.HabitId, log.Status, log.Date);
+            return new Response(log.Id, log.HabitId, log.CompletedValue, log.Status, log.Date);
         }
     }
 }

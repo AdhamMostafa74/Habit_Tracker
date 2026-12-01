@@ -12,7 +12,8 @@ public static class UpdateHabit
     public sealed record Command(
         int Id,
         string Name,
-        int DailyGoal) : ICommand<Result<Response>>;
+        int DailyGoal,
+        string? Unit = null) : ICommand<Result<Response>>;
 
     public sealed record Response(
         [property: Description("Unique identifier of the habit.")]
@@ -20,7 +21,9 @@ public static class UpdateHabit
         [property: Description("Updated display name of the habit.")]
         string Name,
         [property: Description("Updated target daily goal count.")]
-        int DailyGoal);
+        int DailyGoal,
+        [property: Description("Optional unit of measurement.")]
+        string? Unit);
 
     public sealed class Validator : AbstractValidator<Command>
     {
@@ -37,6 +40,11 @@ public static class UpdateHabit
 
             RuleFor(x => x.DailyGoal)
                 .GreaterThan(0).WithMessage("DailyGoal must be greater than 0.");
+
+            RuleFor(x => x.Unit)
+                .Must(unit => unit!.Trim().Length <= 50)
+                .When(x => !string.IsNullOrWhiteSpace(x.Unit))
+                .WithMessage("Unit must not exceed 50 characters.");
         }
     }
 
@@ -67,10 +75,11 @@ public static class UpdateHabit
 
             habit.Name = command.Name.Trim();
             habit.DailyGoal = command.DailyGoal;
+            habit.Unit = string.IsNullOrWhiteSpace(command.Unit) ? null : command.Unit.Trim();
 
             await dbContext.SaveChangesAsync(cancellationToken);
 
-            return new Response(habit.Id, habit.Name, habit.DailyGoal);
+            return new Response(habit.Id, habit.Name, habit.DailyGoal, habit.Unit);
         }
     }
 }

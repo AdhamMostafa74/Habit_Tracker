@@ -19,6 +19,9 @@ public class HabitConfiguration : IEntityTypeConfiguration<Habit>
         builder.Property(h => h.DailyGoal)
             .IsRequired();
 
+        builder.Property(h => h.Unit)
+            .HasMaxLength(50);
+
         builder.Property(h => h.IsActive)
             .IsRequired()
             .HasDefaultValue(true);

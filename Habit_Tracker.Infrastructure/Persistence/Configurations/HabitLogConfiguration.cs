@@ -15,6 +15,10 @@ public class HabitLogConfiguration : IEntityTypeConfiguration<HabitLog>
         builder.Property(l => l.HabitId)
             .IsRequired();
 
+        builder.Property(l => l.CompletedValue)
+            .IsRequired()
+            .HasDefaultValue(0);
+
         builder.Property(l => l.Status)
             .IsRequired()
             .HasConversion<string>()

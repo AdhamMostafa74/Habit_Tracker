@@ -10,10 +10,12 @@ namespace Habit_Tracker.Api.Endpoints;
 public static class HabitLogsEndpoints
 {
     public sealed record UpdateHabitLogRequest(
-        [property: Description("Updated status of the habit log (Pending, Completed, Skipped, Missed).")]
-        HabitLogStatus Status,
+        [property: Description("Updated numeric progress completed toward the daily goal (0 or greater).")]
+        int CompletedValue,
         [property: Description("Updated calendar date of the log in YYYY-MM-DD format.")]
-        DateOnly Date);
+        DateOnly Date,
+        [property: Description("Optional status override (Skipped or Missed). Otherwise auto-derived from CompletedValue vs DailyGoal.")]
+        HabitLogStatus? Status = null);
 
     public static IEndpointRouteBuilder MapHabitLogsEndpoints(this IEndpointRouteBuilder app)
     {
@@ -74,7 +76,7 @@ public static class HabitLogsEndpoints
                 ISender sender,
                 CancellationToken cancellationToken) =>
             {
-                var command = new UpdateHabitLog.Command(id, request.Status, request.Date);
+                var command = new UpdateHabitLog.Command(id, request.CompletedValue, request.Date, request.Status);
                 var result = await sender.Send(command, cancellationToken);
                 return result.ToHttpResult();
             })

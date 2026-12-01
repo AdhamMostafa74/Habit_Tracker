@@ -55,13 +55,18 @@ public sealed class HabitDataSeeder(
 
         var habits = seedItems.Select(item => new Habit
         {
-            Name = item.Name,
+            Name = item.Name.Trim(),
             DailyGoal = item.DailyGoal,
+            Unit = string.IsNullOrWhiteSpace(item.Unit) ? null : item.Unit.Trim(),
             IsActive = item.IsActive,
-            Logs = item.Logs.Select(log => new HabitLog
+            Logs = item.Logs.Select(logDto =>
             {
-                Date = log.Date ?? today.AddDays(-(log.DaysAgo ?? 0)),
-                Status = log.Status
+                var log = new HabitLog
+                {
+                    Date = logDto.Date ?? today.AddDays(-(logDto.DaysAgo ?? 0))
+                };
+                log.ApplyProgress(logDto.CompletedValue, item.DailyGoal, logDto.Status);
+                return log;
             }).ToList()
         }).ToList();
 
@@ -77,4 +82,3 @@ public sealed class HabitDataSeeder(
             Path.GetFileName(filePath));
     }
 }
-

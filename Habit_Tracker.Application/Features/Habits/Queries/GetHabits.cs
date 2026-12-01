@@ -16,7 +16,9 @@ public static class GetHabits
         [property: Description("Display name of the habit.")]
         string Name,
         [property: Description("Target daily goal count.")]
-        int DailyGoal);
+        int DailyGoal,
+        [property: Description("Optional unit of measurement.")]
+        string? Unit);
 
     public sealed class Handler(IAppDbContext dbContext)
         : IRequestHandler<Query, Result<List<Response>>>
@@ -28,11 +30,10 @@ public static class GetHabits
             var habits = await dbContext.Habits
                 .AsNoTracking()
                 .OrderBy(h => h.Id)
-                .Select(h => new Response(h.Id, h.Name, h.DailyGoal))
+                .Select(h => new Response(h.Id, h.Name, h.DailyGoal, h.Unit))
                 .ToListAsync(cancellationToken);
 
             return habits;
         }
     }
 }
-

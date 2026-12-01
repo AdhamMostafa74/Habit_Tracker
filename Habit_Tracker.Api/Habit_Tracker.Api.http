@@ -10,7 +10,8 @@ Content-Type: application/json
 
 {
   "name": "Drink Water",
-  "dailyGoal": 8
+  "dailyGoal": 8,
+  "unit": "glasses"
 }
 
 ### Get All Active Habits
@@ -30,18 +31,19 @@ PUT {{Habit_Tracker_HostAddress}}/api/habits/1
 Content-Type: application/json
 
 {
-  "name": "Drink 2L Water",
-  "dailyGoal": 8
+  "name": "Drink Water",
+  "dailyGoal": 8,
+  "unit": "glasses"
 }
 
-### Create a Habit Log
+### Create a Habit Log (Status auto-derived from CompletedValue vs DailyGoal)
 POST {{Habit_Tracker_HostAddress}}/api/habit-logs
 Content-Type: application/json
 
 {
   "habitId": 1,
-  "status": "Completed",
-  "date": "2026-12-01"
+  "completedValue": 5,
+  "date": "2026-12-02"
 }
 
 ### Get All Habit Logs (with optional filters)
@@ -52,13 +54,23 @@ Accept: application/json
 GET {{Habit_Tracker_HostAddress}}/api/habit-logs/1
 Accept: application/json
 
-### Update Habit Log
+### Update Habit Log (Reaching DailyGoal auto-sets Status to Completed)
 PUT {{Habit_Tracker_HostAddress}}/api/habit-logs/1
 Content-Type: application/json
 
 {
-  "status": "Skipped",
+  "completedValue": 8,
   "date": "2026-12-01"
+}
+
+### Update Habit Log (Explicit Skipped override)
+PUT {{Habit_Tracker_HostAddress}}/api/habit-logs/1
+Content-Type: application/json
+
+{
+  "completedValue": 0,
+  "date": "2026-12-01",
+  "status": "Skipped"
 }
 
 ### Delete Habit Log
@@ -69,4 +81,3 @@ DELETE {{Habit_Tracker_HostAddress}}/api/habits/1
 
 ### Restore Soft-Deleted Habit (sets IsActive = true)
 POST {{Habit_Tracker_HostAddress}}/api/habits/1/restore
-

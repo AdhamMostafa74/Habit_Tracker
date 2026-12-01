@@ -17,6 +17,8 @@ public static class GetAllHabits
         string Name,
         [property: Description("Target daily goal count.")]
         int DailyGoal,
+        [property: Description("Optional unit of measurement.")]
+        string? Unit,
         [property: Description("Whether the habit is currently active (true) or soft-deleted (false).")]
         bool IsActive);
 
@@ -31,11 +33,10 @@ public static class GetAllHabits
                 .AsNoTracking()
                 .IgnoreQueryFilters()
                 .OrderBy(h => h.Id)
-                .Select(h => new Response(h.Id, h.Name, h.DailyGoal, h.IsActive))
+                .Select(h => new Response(h.Id, h.Name, h.DailyGoal, h.Unit, h.IsActive))
                 .ToListAsync(cancellationToken);
 
             return habits;
         }
     }
 }
-

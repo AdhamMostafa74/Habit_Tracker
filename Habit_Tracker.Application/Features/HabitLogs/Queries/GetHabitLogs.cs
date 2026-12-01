@@ -23,6 +23,12 @@ public static class GetHabitLogs
         int HabitId,
         [property: Description("Display name of the associated habit.")]
         string HabitName,
+        [property: Description("Numeric progress completed toward the daily goal.")]
+        int CompletedValue,
+        [property: Description("Target daily goal count of the associated habit.")]
+        int DailyGoal,
+        [property: Description("Optional unit of measurement of the associated habit.")]
+        string? Unit,
         [property: Description("Completion status of the log.")]
         HabitLogStatus Status,
         [property: Description("Calendar date of the log (YYYY-MM-DD).")]
@@ -73,7 +79,15 @@ public static class GetHabitLogs
             var logs = await logsQuery
                 .OrderByDescending(l => l.Date)
                 .ThenByDescending(l => l.Id)
-                .Select(l => new Response(l.Id, l.HabitId, l.Habit.Name, l.Status, l.Date))
+                .Select(l => new Response(
+                    l.Id,
+                    l.HabitId,
+                    l.Habit.Name,
+                    l.CompletedValue,
+                    l.Habit.DailyGoal,
+                    l.Habit.Unit,
+                    l.Status,
+                    l.Date))
                 .ToListAsync(cancellationToken);
 
             return logs;

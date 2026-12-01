@@ -2,57 +2,61 @@
   {
     "name": "Drink Water",
     "dailyGoal": 8,
+    "unit": "glasses",
     "isActive": true,
     "logs": [
-      { "daysAgo": 6, "status": "Completed" },
-      { "daysAgo": 5, "status": "Completed" },
-      { "daysAgo": 4, "status": "Missed" },
-      { "daysAgo": 3, "status": "Completed" },
-      { "daysAgo": 2, "status": "Completed" },
-      { "daysAgo": 1, "status": "Skipped" },
-      { "daysAgo": 0, "status": "Pending" }
+      { "daysAgo": 6, "completedValue": 8 },
+      { "daysAgo": 5, "completedValue": 9 },
+      { "daysAgo": 4, "completedValue": 2, "status": "Missed" },
+      { "daysAgo": 3, "completedValue": 8 },
+      { "daysAgo": 2, "completedValue": 8 },
+      { "daysAgo": 1, "completedValue": 0, "status": "Skipped" },
+      { "daysAgo": 0, "completedValue": 3 }
     ]
   },
   {
     "name": "Morning Walk",
     "dailyGoal": 30,
+    "unit": "minutes",
     "isActive": true,
     "logs": [
-      { "daysAgo": 4, "status": "Completed" },
-      { "daysAgo": 3, "status": "Completed" },
-      { "daysAgo": 2, "status": "Skipped" },
-      { "daysAgo": 1, "status": "Completed" },
-      { "daysAgo": 0, "status": "Completed" }
+      { "daysAgo": 4, "completedValue": 30 },
+      { "daysAgo": 3, "completedValue": 35 },
+      { "daysAgo": 2, "completedValue": 0, "status": "Skipped" },
+      { "daysAgo": 1, "completedValue": 30 },
+      { "daysAgo": 0, "completedValue": 30 }
     ]
   },
   {
     "name": "Read a Book",
     "dailyGoal": 20,
+    "unit": "pages",
     "isActive": true,
     "logs": [
-      { "daysAgo": 3, "status": "Completed" },
-      { "daysAgo": 2, "status": "Missed" },
-      { "daysAgo": 1, "status": "Completed" },
-      { "daysAgo": 0, "status": "Pending" }
+      { "daysAgo": 3, "completedValue": 22 },
+      { "daysAgo": 2, "completedValue": 5, "status": "Missed" },
+      { "daysAgo": 1, "completedValue": 20 },
+      { "daysAgo": 0, "completedValue": 8 }
     ]
   },
   {
     "name": "Meditate",
     "dailyGoal": 10,
+    "unit": "minutes",
     "isActive": true,
     "logs": [
-      { "daysAgo": 1, "status": "Completed" },
-      { "daysAgo": 0, "status": "Pending" }
+      { "daysAgo": 1, "completedValue": 10 },
+      { "daysAgo": 0, "completedValue": 4 }
     ]
   },
   {
     "name": "Cold Shower",
     "dailyGoal": 1,
+    "unit": null,
     "isActive": false,
     "logs": [
-      { "daysAgo": 5, "status": "Completed" },
-      { "daysAgo": 4, "status": "Skipped" }
+      { "daysAgo": 5, "completedValue": 1 },
+      { "daysAgo": 4, "completedValue": 0, "status": "Skipped" }
     ]
   }
 ]
-

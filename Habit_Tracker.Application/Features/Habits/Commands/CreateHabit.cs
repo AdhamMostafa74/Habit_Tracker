@@ -13,7 +13,9 @@ public static class CreateHabit
         [property: Description("The display name of the habit (max 200 characters).")]
         string Name,
         [property: Description("The target daily goal count (must be greater than 0).")]
-        int DailyGoal) : ICommand<Result<Response>>;
+        int DailyGoal,
+        [property: Description("Optional unit of measurement (e.g., glasses, minutes, pages; max 50 characters).")]
+        string? Unit = null) : ICommand<Result<Response>>;
 
     public sealed record Response(
         [property: Description("Unique identifier of the created habit.")]
@@ -21,7 +23,9 @@ public static class CreateHabit
         [property: Description("Display name of the habit.")]
         string Name,
         [property: Description("Target daily goal count.")]
-        int DailyGoal);
+        int DailyGoal,
+        [property: Description("Optional unit of measurement.")]
+        string? Unit);
 
     public sealed class Validator : AbstractValidator<Command>
     {
@@ -35,6 +39,11 @@ public static class CreateHabit
 
             RuleFor(x => x.DailyGoal)
                 .GreaterThan(0).WithMessage("DailyGoal must be greater than 0.");
+
+            RuleFor(x => x.Unit)
+                .Must(unit => unit!.Trim().Length <= 50)
+                .When(x => !string.IsNullOrWhiteSpace(x.Unit))
+                .WithMessage("Unit must not exceed 50 characters.");
         }
     }
 
@@ -48,13 +57,14 @@ public static class CreateHabit
             var habit = new Habit
             {
                 Name = command.Name.Trim(),
-                DailyGoal = command.DailyGoal
+                DailyGoal = command.DailyGoal,
+                Unit = string.IsNullOrWhiteSpace(command.Unit) ? null : command.Unit.Trim()
             };
 
             dbContext.Habits.Add(habit);
             await dbContext.SaveChangesAsync(cancellationToken);
 
-            return new Response(habit.Id, habit.Name, habit.DailyGoal);
+            return new Response(habit.Id, habit.Name, habit.DailyGoal, habit.Unit);
         }
     }
 }

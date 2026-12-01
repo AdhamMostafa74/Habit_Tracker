@@ -12,14 +12,17 @@ public static class UpdateHabitLog
 {
     public sealed record Command(
         int Id,
-        HabitLogStatus Status,
-        DateOnly Date) : ICommand<Result<Response>>;
+        int CompletedValue,
+        DateOnly Date,
+        HabitLogStatus? Status = null) : ICommand<Result<Response>>;
 
     public sealed record Response(
         [property: Description("Unique identifier of the habit log.")]
         int Id,
         [property: Description("ID of the associated habit.")]
         int HabitId,
+        [property: Description("Updated numeric progress completed toward the daily goal.")]
+        int CompletedValue,
         [property: Description("Updated completion status of the log.")]
         HabitLogStatus Status,
         [property: Description("Updated calendar date of the log (YYYY-MM-DD).")]
@@ -32,8 +35,13 @@ public static class UpdateHabitLog
             RuleFor(x => x.Id)
                 .GreaterThan(0).WithMessage("Id must be greater than 0.");
 
+            RuleFor(x => x.CompletedValue)
+                .GreaterThanOrEqualTo(0).WithMessage("CompletedValue must be 0 or greater.");
+
             RuleFor(x => x.Status)
-                .IsInEnum().WithMessage("Status must be a valid HabitLogStatus value.");
+                .IsInEnum()
+                .When(x => x.Status.HasValue)
+                .WithMessage("Status must be a valid HabitLogStatus value.");
 
             RuleFor(x => x.Date)
                 .NotEmpty().WithMessage("A valid Date is required.");
@@ -48,6 +56,7 @@ public static class UpdateHabitLog
             CancellationToken cancellationToken)
         {
             var log = await dbContext.HabitLogs
+                .Include(l => l.Habit)
                 .FirstOrDefaultAsync(l => l.Id == command.Id, cancellationToken);
 
             if (log is null)
@@ -73,12 +82,12 @@ public static class UpdateHabitLog
                 }
             }
 
-            log.Status = command.Status;
             log.Date = command.Date;
+            log.ApplyProgress(command.CompletedValue, log.Habit.DailyGoal, command.Status);
 
             await dbContext.SaveChangesAsync(cancellationToken);
 
-            return new Response(log.Id, log.HabitId, log.Status, log.Date);
+            return new Response(log.Id, log.HabitId, log.CompletedValue, log.Status, log.Date);
         }
     }
 }

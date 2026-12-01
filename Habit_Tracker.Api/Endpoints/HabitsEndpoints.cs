@@ -12,7 +12,9 @@ public static class HabitsEndpoints
         [property: Description("Updated display name of the habit (max 200 characters).")]
         string Name,
         [property: Description("Updated target daily goal count (must be greater than 0).")]
-        int DailyGoal);
+        int DailyGoal,
+        [property: Description("Optional unit of measurement (e.g., glasses, minutes, pages; max 50 characters).")]
+        string? Unit = null);
 
     public static IEndpointRouteBuilder MapHabitsEndpoints(this IEndpointRouteBuilder app)
     {
@@ -77,7 +79,7 @@ public static class HabitsEndpoints
                 ISender sender,
                 CancellationToken cancellationToken) =>
             {
-                var command = new UpdateHabit.Command(id, request.Name, request.DailyGoal);
+                var command = new UpdateHabit.Command(id, request.Name, request.DailyGoal, request.Unit);
                 var result = await sender.Send(command, cancellationToken);
                 return result.ToHttpResult();
             })

@@ -18,6 +18,8 @@ public static class RestoreHabit
         string Name,
         [property: Description("Target daily goal count.")]
         int DailyGoal,
+        [property: Description("Optional unit of measurement.")]
+        string? Unit,
         [property: Description("Whether the habit is currently active.")]
         bool IsActive);
 
@@ -58,7 +60,7 @@ public static class RestoreHabit
             habit.IsActive = true;
             await dbContext.SaveChangesAsync(cancellationToken);
 
-            return new Response(habit.Id, habit.Name, habit.DailyGoal, habit.IsActive);
+            return new Response(habit.Id, habit.Name, habit.DailyGoal, habit.Unit, habit.IsActive);
         }
     }
 }
