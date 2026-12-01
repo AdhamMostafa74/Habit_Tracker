@@ -1,0 +1,72 @@
+@Habit_Tracker_HostAddress = http://localhost:5026
+
+### OpenAPI Document
+GET {{Habit_Tracker_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### Create a Habit
+POST {{Habit_Tracker_HostAddress}}/api/habits
+Content-Type: application/json
+
+{
+  "name": "Drink Water",
+  "dailyGoal": 8
+}
+
+### Get All Active Habits
+GET {{Habit_Tracker_HostAddress}}/api/habits
+Accept: application/json
+
+### Get All Habits (Active and Inactive)
+GET {{Habit_Tracker_HostAddress}}/api/habits/all
+Accept: application/json
+
+### Get Habit By ID
+GET {{Habit_Tracker_HostAddress}}/api/habits/1
+Accept: application/json
+
+### Update Habit
+PUT {{Habit_Tracker_HostAddress}}/api/habits/1
+Content-Type: application/json
+
+{
+  "name": "Drink 2L Water",
+  "dailyGoal": 8
+}
+
+### Create a Habit Log
+POST {{Habit_Tracker_HostAddress}}/api/habit-logs
+Content-Type: application/json
+
+{
+  "habitId": 1,
+  "status": "Completed",
+  "date": "2026-12-01"
+}
+
+### Get All Habit Logs (with optional filters)
+GET {{Habit_Tracker_HostAddress}}/api/habit-logs?habitId=1&from=2026-11-01&to=2026-12-31&status=Completed
+Accept: application/json
+
+### Get Habit Log By ID
+GET {{Habit_Tracker_HostAddress}}/api/habit-logs/1
+Accept: application/json
+
+### Update Habit Log
+PUT {{Habit_Tracker_HostAddress}}/api/habit-logs/1
+Content-Type: application/json
+
+{
+  "status": "Skipped",
+  "date": "2026-12-01"
+}
+
+### Delete Habit Log
+DELETE {{Habit_Tracker_HostAddress}}/api/habit-logs/1
+
+### Soft-Delete Habit (sets IsActive = false)
+DELETE {{Habit_Tracker_HostAddress}}/api/habits/1
+
+### Restore Soft-Deleted Habit (sets IsActive = true)
+POST {{Habit_Tracker_HostAddress}}/api/habits/1/restore
+

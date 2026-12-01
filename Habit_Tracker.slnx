@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="Habit_Tracker/Habit_Tracker.csproj" />
+  <Project Path="Habit_Tracker.Api/Habit_Tracker.Api.csproj" />
+  <Project Path="Habit_Tracker.Application/Habit_Tracker.Application.csproj" />
+  <Project Path="Habit_Tracker.Domain/Habit_Tracker.Domain.csproj" />
+  <Project Path="Habit_Tracker.Infrastructure/Habit_Tracker.Infrastructure.csproj" />
 </Solution>

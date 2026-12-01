@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Drink Water",
+    "dailyGoal": 8,
+    "isActive": true,
+    "logs": [
+      { "daysAgo": 6, "status": "Completed" },
+      { "daysAgo": 5, "status": "Completed" },
+      { "daysAgo": 4, "status": "Missed" },
+      { "daysAgo": 3, "status": "Completed" },
+      { "daysAgo": 2, "status": "Completed" },
+      { "daysAgo": 1, "status": "Skipped" },
+      { "daysAgo": 0, "status": "Pending" }
+    ]
+  },
+  {
+    "name": "Morning Walk",
+    "dailyGoal": 30,
+    "isActive": true,
+    "logs": [
+      { "daysAgo": 4, "status": "Completed" },
+      { "daysAgo": 3, "status": "Completed" },
+      { "daysAgo": 2, "status": "Skipped" },
+      { "daysAgo": 1, "status": "Completed" },
+      { "daysAgo": 0, "status": "Completed" }
+    ]
+  },
+  {
+    "name": "Read a Book",
+    "dailyGoal": 20,
+    "isActive": true,
+    "logs": [
+      { "daysAgo": 3, "status": "Completed" },
+      { "daysAgo": 2, "status": "Missed" },
+      { "daysAgo": 1, "status": "Completed" },
+      { "daysAgo": 0, "status": "Pending" }
+    ]
+  },
+  {
+    "name": "Meditate",
+    "dailyGoal": 10,
+    "isActive": true,
+    "logs": [
+      { "daysAgo": 1, "status": "Completed" },
+      { "daysAgo": 0, "status": "Pending" }
+    ]
+  },
+  {
+    "name": "Cold Shower",
+    "dailyGoal": 1,
+    "isActive": false,
+    "logs": [
+      { "daysAgo": 5, "status": "Completed" },
+      { "daysAgo": 4, "status": "Skipped" }
+    ]
+  }
+]
+
